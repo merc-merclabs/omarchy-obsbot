@@ -2,7 +2,7 @@
 
 An Omarchy shell plugin (`service` + `bar-widget`) for controlling an OBSBOT webcam (built and tested with **OBSBOT Tiny 2 Lite**) directly from the top bar.
 
-![OBSBOT Control popup](assets/screenshot.png)
+![OBSBOT Control popup](preview.png)
 
 ## Features
 
@@ -35,22 +35,42 @@ An Omarchy shell plugin (`service` + `bar-widget`) for controlling an OBSBOT web
 
 ## Install & Build
 
+### Via `omarchy plugin add` (recommended)
+
+```bash
+omarchy plugin add https://github.com/merc-merclabs/omarchy-obsbot.git --enable
+cd ~/.config/omarchy/plugins/merc.obsbot
+./src/build.sh
+omarchy bar put merc.obsbot --section right
+omarchy restart shell
+```
+
+### Manual clone
+
 ```bash
 git clone https://github.com/merc-merclabs/omarchy-obsbot.git
 cd omarchy-obsbot
 ./src/build.sh
-```
-
-To install into Omarchy (copy rather than symlink if you want `omarchy plugin validate` to pass on the installed folder, since `omarchy plugin validate` rejects symlinks):
-
-```bash
 cp -a "$(pwd)" ~/.config/omarchy/plugins/merc.obsbot
 omarchy plugin validate ~/.config/omarchy/plugins/merc.obsbot
 omarchy bar put merc.obsbot --section right
-omarchy-shell shell reloadPlugins
+omarchy restart shell
 ```
 
-When upgrading an already-installed copy, run `omarchy restart shell` so Qt reloads updated QML/JS files from disk.
+When upgrading an already-installed copy, rebuild with `./src/build.sh` if `src/` changed and run `omarchy restart shell` so Qt reloads updated QML/JS files from disk.
+
+## Removal
+
+```bash
+omarchy plugin remove merc.obsbot
+omarchy restart shell
+```
+
+Optionally remove saved local state (Tracking Guard preference and local default position backup):
+
+```bash
+rm -f ~/.local/state/omarchy/merc-obsbot.json
+```
 
 ## Security & Hardening
 
