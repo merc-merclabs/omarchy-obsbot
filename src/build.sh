@@ -48,7 +48,7 @@ fetch_verified() {
 
 if ! command -v patchelf >/dev/null 2>&1; then
   echo "Error: patchelf is required to strip the upstream RUNPATH from libdev.so.1.0.0." >&2
-  echo "Install it first (e.g. sudo pacman -S patchelf)." >&2
+  echo "Please ensure patchelf is available in PATH before building." >&2
   exit 1
 fi
 

@@ -35,8 +35,6 @@ An Omarchy shell plugin (`service` + `bar-widget`) for controlling an OBSBOT web
 
 ## Install & Build
 
-### Via `omarchy plugin add` (recommended)
-
 ```bash
 omarchy plugin add https://github.com/merc-merclabs/omarchy-obsbot.git --enable
 cd ~/.config/omarchy/plugins/merc.obsbot
@@ -45,19 +43,7 @@ omarchy bar put merc.obsbot --section right
 omarchy restart shell
 ```
 
-### Manual clone
-
-```bash
-git clone https://github.com/merc-merclabs/omarchy-obsbot.git
-cd omarchy-obsbot
-./src/build.sh
-cp -a "$(pwd)" ~/.config/omarchy/plugins/merc.obsbot
-omarchy plugin validate ~/.config/omarchy/plugins/merc.obsbot
-omarchy bar put merc.obsbot --section right
-omarchy restart shell
-```
-
-When upgrading an already-installed copy, rebuild with `./src/build.sh` if `src/` changed and run `omarchy restart shell` so Qt reloads updated QML/JS files from disk.
+When upgrading an already-installed copy, run `omarchy plugin update merc.obsbot`, rebuild with `./src/build.sh` if `src/` changed, and run `omarchy restart shell` so Qt reloads updated QML/JS files from disk.
 
 ## Removal
 
