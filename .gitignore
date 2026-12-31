@@ -1,0 +1,14 @@
+# Compiled helper binary and staged SDK library (built via ./src/build.sh)
+bin/obsbot-ctl
+bin/libdev.so*
+
+# Third-party OBSBOT SDK headers (fetched on demand by ./src/build.sh)
+src/include/
+
+# Compiled test binaries
+tests/test_ctl
+
+# Local editor/OS files
+.DS_Store
+*.swp
+*~

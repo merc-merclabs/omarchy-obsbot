@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "merc.obsbot",
+  "name": "OBSBOT Control",
+  "version": "1.0.0",
+  "author": "Merc",
+  "license": "MIT",
+  "description": "Control OBSBOT webcam tracking, default gimbal position, live preview, gesture lock, and microphone from the top bar.",
+  "kinds": [
+    "service",
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "service": "Service.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "OBSBOT Control",
+    "description": "OBSBOT webcam tracking, default position, live preview, and microphone controls.",
+    "category": "Media",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
