@@ -200,7 +200,11 @@ assert.ok(serviceQml.includes("decodeURIComponent"), "Service.qml must URL-decod
 const buildSh = fs.readFileSync(path.join(pluginDir, "src/build.sh"), "utf8");
 const ctlCpp = fs.readFileSync(path.join(pluginDir, "src/obsbot-ctl.cpp"), "utf8");
 assert.ok(buildSh.includes("--proto '=https'"), "build.sh must restrict curl to HTTPS");
+assert.ok(buildSh.includes('--max-filesize "$max_bytes"'), "build.sh must enforce a byte cap during curl transfers");
 assert.ok(buildSh.includes('verify_sha256 "/usr/lib/libdev.so.1.0.0"'), "build.sh must verify SHA-256 before staging local libdev.so");
+assert.ok(buildSh.includes('verify_sha256 "$TMP_LIB" "$SHA_LIBDEV_UPSTREAM"'), "build.sh must re-verify staged libdev.so bytes before patching");
+assert.ok(!buildSh.includes("need_stage_libdev"), "build.sh must not skip libdev.so verification on rebuild");
+assert.ok(buildSh.includes('"$TMP_LIB" \\'), "build.sh must link against the freshly verified staged libdev.so");
 assert.ok(buildSh.includes("-Wl,-z,relro,-z,now"), "build.sh must link obsbot-ctl with Full RELRO");
 assert.ok(ctlCpp.includes("allowInternal && cmd == \"_guard\""), "obsbot-ctl must reject internal _guard commands from external stdin/CLI");
 
